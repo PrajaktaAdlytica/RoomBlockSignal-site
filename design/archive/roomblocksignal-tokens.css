@@ -1,0 +1,155 @@
+/* RoomBlockSignal · Through the Lobby
+   Primitives are fixed materials. Semantic aliases map those materials to UI roles. */
+:root {
+  --ink-1000: #171311;
+  --ink-950: #231C19;
+  --ink-700: #494951;
+  --ivory-050: #FFFDF7;
+  --ivory-100: #F4EBDA;
+  --stone-200: #EBE0CD;
+  --stone-300: #D4C7B3;
+  --stone-500: #81745F;
+  --cobalt-050: #EDF1FF;
+  --cobalt-600: #294CB5;
+  --teal-050: #E2F2EB;
+  --teal-500: #107B76;
+  --teal-700: #07635F;
+  --teal-800: #064F4B;
+  --terracotta-500: #D85B49;
+  --marigold-400: #F2B346;
+  --plum-050: #F5E9F2;
+  --plum-650: #713D67;
+  --success-700: #236248;
+  --warning-050: #FFF0D5;
+  --warning-800: #78430E;
+  --danger-050: #FBE9E6;
+  --danger-800: #8B302B;
+
+  --color-canvas: var(--ivory-100);
+  --color-surface: var(--ivory-050);
+  --color-surface-subtle: var(--stone-200);
+  --color-text: var(--ink-950);
+  --color-text-muted: var(--ink-700);
+  --color-border: var(--stone-300);
+  --color-border-control: var(--stone-500);
+  --color-action: var(--teal-700);
+  --color-action-hover: var(--teal-800);
+  --color-on-action: var(--ivory-050);
+  --color-link: var(--cobalt-600);
+  --color-focus: var(--cobalt-600);
+  --color-focus-inverse: var(--marigold-400);
+  --color-inverse: var(--ink-950);
+  --color-on-inverse: var(--ivory-100);
+  --color-info: var(--cobalt-600);
+  --color-info-bg: var(--cobalt-050);
+  --color-success: var(--success-700);
+  --color-success-bg: var(--teal-050);
+  --color-warning: var(--warning-800);
+  --color-warning-bg: var(--warning-050);
+  --color-danger: var(--danger-800);
+  --color-danger-bg: var(--danger-050);
+  --color-neutral-status: var(--plum-650);
+  --color-neutral-status-bg: var(--plum-050);
+  --color-hold: var(--teal-500);
+  --color-release: var(--marigold-400);
+  --color-forecast: var(--cobalt-600);
+  --color-cinematic-arrival: var(--cobalt-600);
+  --color-cinematic-reception: var(--teal-500);
+  --color-cinematic-door: var(--terracotta-500);
+  --color-cinematic-light: var(--marigold-400);
+  --color-cinematic-lift: var(--plum-650);
+
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --text-display: clamp(44px, 7vw, 96px);
+  --text-h1: clamp(40px, 5.5vw, 72px);
+  --text-h2: clamp(34px, 4.1vw, 56px);
+  --text-h3: clamp(26px, 3vw, 36px);
+  --text-h4: 22px;
+  --text-lead: clamp(18px, 2vw, 22px);
+  --text-body: 16px;
+  --text-ui: 14px;
+  --text-caption: 13px;
+  --text-label: 12px;
+  --line-display: .98;
+  --line-heading: 1.08;
+  --line-body: 1.55;
+  --line-ui: 1.35;
+  --tracking-display: -.035em;
+  --tracking-label: .08em;
+
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+  --space-32: 128px;
+
+  --container-max: 1248px;
+  --text-measure: 65ch;
+  --page-margin: 20px;
+  --grid-gutter: 16px;
+  --grid-columns: 4;
+  --section-y: 56px;
+  --header-height: 64px;
+  --control-min: 44px;
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-stage: 22px;
+  --radius-pill: 999px;
+  --stroke-default: 1px;
+  --stroke-focus: 2px;
+  --shadow-raised: 0 8px 24px #231c1914;
+  --shadow-overlay: 0 18px 60px #231c192e;
+  --duration-control: 160ms;
+  --duration-overlay: 240ms;
+  --duration-reveal: 540ms;
+  --duration-scene: 850ms;
+  --ease-enter: cubic-bezier(.2, .66, .23, 1);
+  --ease-state: cubic-bezier(.2, .6, .3, 1);
+  --reveal-distance: 24px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 32px;
+    --grid-gutter: 20px;
+    --grid-columns: 8;
+    --section-y: 72px;
+    --header-height: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 48px;
+    --grid-gutter: 24px;
+    --grid-columns: 12;
+    --section-y: 96px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --page-margin: 64px;
+    --section-y: 112px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-control: 0ms;
+    --duration-overlay: 0ms;
+    --duration-reveal: 0ms;
+    --duration-scene: 0ms;
+    --reveal-distance: 0px;
+  }
+}
