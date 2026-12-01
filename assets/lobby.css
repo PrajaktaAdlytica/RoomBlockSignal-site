@@ -363,3 +363,5 @@
   .lobby-context > div { gap: 7px 15px }
   .lobby-overlay { bottom: 15%; padding: 7px 9px }
 }
+
+.lobby-feature:has(> .funding-banner){grid-template-rows:auto auto 1fr auto}
