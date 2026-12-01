@@ -1,0 +1,106 @@
+{
+  "case_id": "RBS-027",
+  "data_label": "DEMO · SIMULATED DATA",
+  "property": "Bellmere Conference Hotel",
+  "event": "Verdan Trade Convention",
+  "unit": "room-night",
+  "contracted_room_nights": 120,
+  "as_of": "2027-03-03T09:00:00-06:00",
+  "cutoff": "2027-03-05T17:00:00-06:00",
+  "sources": [
+    {
+      "id": "SNAP-027-0303",
+      "name": "Reservations snapshot",
+      "date": "2027-03-03T09:00:00-06:00",
+      "display": "March 3, 2027 · 09:00 CST",
+      "detail": "Friday 28 booked and Saturday 49 booked. The group held 60 rooms each night."
+    },
+    {
+      "id": "HIST-027-v1",
+      "name": "Comparable convention history",
+      "date": "2027-02-26",
+      "display": "February 26, 2027 · v1",
+      "detail": "Fictional history of comparable convention pickup, limited to records available at the review date."
+    },
+    {
+      "id": "AGR-027-v3",
+      "name": "Signed group agreement · §6.2",
+      "date": "2027-01-20",
+      "display": "January 20, 2027 · v3",
+      "section": "6.2",
+      "detail": "Up to 20 Friday room-nights may return to general inventory by March 5 at 17:00 CST with written hotel approval. Approved early returns are excluded from the unused-room charge. Retained rooms remain subject to signed terms."
+    }
+  ],
+  "agreement_terms": {
+    "maximum_early_friday_return": 20,
+    "requires_written_hotel_approval": true,
+    "approved_early_returns_excluded_from_unused_room_charge": true
+  },
+  "booked_as_of": {
+    "friday": 28,
+    "saturday": 49
+  },
+  "forecast": {
+    "friday": [
+      34,
+      41
+    ],
+    "saturday": [
+      53,
+      58
+    ]
+  },
+  "friday_scenarios": [
+    {
+      "scenario": "hold_20_friday",
+      "capacity": 60,
+      "return": 0,
+      "unused_capacity": [
+        19,
+        26
+      ],
+      "shortfall": [
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "release_20_friday",
+      "capacity": 40,
+      "return": 20,
+      "unused_capacity": [
+        0,
+        6
+      ],
+      "shortfall": [
+        0,
+        1
+      ]
+    }
+  ],
+  "proposed_finding": "Consider returning up to 20 Friday room-nights before cutoff, subject to a review of the one-room upper-range shortfall and written hotel approval.",
+  "unresolved_gap": "At the top of the Friday forecast range, one more room may be needed than the release scenario retains.",
+  "reviewer": {
+    "name": "Maya Calder",
+    "role": "Revenue Manager"
+  },
+  "review_history": [
+    {
+      "action": "snapshot_checked",
+      "at": "2027-03-03T09:30:00-06:00"
+    },
+    {
+      "action": "hold_20_friday_recorded",
+      "at": "2027-03-03T10:15:00-06:00"
+    }
+  ],
+  "time_zone": "America/Chicago",
+  "decision": {
+    "status": "reviewed",
+    "scenario": "hold_20_friday",
+    "reason": "Protect coverage at the upper end of the Friday range.",
+    "recorded_at": "2027-03-03T10:15:00-06:00"
+  },
+  "export_status": "exported_example",
+  "inventory_change_applied": false
+}

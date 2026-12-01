@@ -1,0 +1,59 @@
+{
+  "case_id": "RBS-032",
+  "data_label": "DEMO · SIMULATED DATA",
+  "property": "Alder House Hotel",
+  "event": "Mira Vale Wedding",
+  "unit": "room-night",
+  "contracted_room_nights": null,
+  "as_of": "2027-04-21",
+  "cutoff": null,
+  "sources": [
+    {
+      "id": "SNAP-032-0421",
+      "name": "Reservations snapshot",
+      "date": "2027-04-21",
+      "display": "April 21, 2027",
+      "detail": "Available dated record. Hold commitments depend on the controlling agreement."
+    },
+    {
+      "id": "AGR-032-v1",
+      "name": "Base group agreement",
+      "date": "2027-02-02",
+      "display": "February 2, 2027 · v1",
+      "detail": "Signed base version. A later unsigned note references an addendum."
+    },
+    {
+      "id": "ADD-032",
+      "name": "Signed controlling addendum",
+      "date": null,
+      "display": "Missing · date unknown",
+      "detail": "Confirm the signed addendum and authoritative cutoff before assessing a release.",
+      "missing": true
+    }
+  ],
+  "agreement_terms": null,
+  "booked_as_of": null,
+  "forecast": null,
+  "friday_scenarios": [],
+  "proposed_finding": "Withhold a release recommendation while the controlling addendum is missing.",
+  "unresolved_gap": "Signed addendum and authoritative cutoff are unverified.",
+  "reviewer": {
+    "name": "Maya Calder",
+    "role": "Revenue Manager"
+  },
+  "review_history": [
+    {
+      "action": "missing_addendum_flagged",
+      "at": "2027-04-21"
+    }
+  ],
+  "time_zone": "America/Chicago",
+  "decision": {
+    "status": "open",
+    "scenario": null,
+    "reason": "Signed addendum and authoritative cutoff are unverified.",
+    "recorded_at": null
+  },
+  "export_status": "exported_example",
+  "inventory_change_applied": false
+}
