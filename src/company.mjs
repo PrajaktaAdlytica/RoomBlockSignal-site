@@ -4,6 +4,8 @@ export const companyDetails = {
   address: ["ul. Rolnicza 333c", "05-092 Dziekanów Polski", "POLAND"]
 };
 
+export const pricingCurrency = `${companyDetails.country} · PLN (Polish złoty)`;
+
 export const funding = {
   investor: "GAMA VC",
   investorUrl: "https://gamavc.com/",
