@@ -1,3 +1,4 @@
+import { fundingBanner } from "./company.mjs";
 import { pitch } from "./content.mjs";
 import { action, bookingChart, demo, explore, icon, pilot } from "./ui.mjs";
 
@@ -37,6 +38,7 @@ function chapterCopy(chapter, index) {
 export function lobby(l) {
   return `<section class="lobby-hero" aria-label="Through the Lobby" data-lobby data-scene="0">
   <div class="lobby-feature">
+    ${fundingBanner(l)}
     <div class="lobby-masthead">${demo()}<span>${icon("pin",16)} Bellmere Conference Hotel</span></div>
     <div class="lobby-scene">
       <div class="lobby-copy">

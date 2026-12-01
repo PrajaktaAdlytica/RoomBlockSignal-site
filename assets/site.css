@@ -743,3 +743,18 @@ html[data-motion="off"] .btn::after { display: none }
 }
 
 @media (min-width: 981px) { .nav-menu:nth-last-of-type(-n+2) .menu-panel { left: auto; right: -8px } }
+
+.funding-banner{background:#e7d7b7;color:#292019;border-bottom:1px solid #ac8b60;font-size:.8125rem}
+.funding-banner a{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.25rem .75rem;min-height:2.65rem;padding:.4rem 1rem;text-align:center}
+.funding-banner a:hover strong,.funding-banner a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
+.funding-banner a:focus-visible{outline-offset:-3px}
+.funding-label{font-size:.6875rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.funding-banner time{white-space:nowrap}
+.funding-article{max-width:46rem;line-height:1.72}
+.funding-article p,.funding-article h2{margin-bottom:1rem}
+.funding-article h2:not(:first-child){margin-top:1.7rem}
+.company-contact{margin-block:.8rem;font-style:normal}
+.company-contact address{font-style:normal}
+.company-email{display:inline-block;margin-top:.35rem;overflow-wrap:anywhere}
+.site-footer .company-contact{font-size:.8125rem;color:inherit}
+@media(max-width:400px){.funding-banner a{gap:.15rem .45rem;padding-inline:.4rem;font-size:.75rem}.funding-label{font-size:.625rem}}

@@ -38,7 +38,7 @@ export const faq = [
   ["What goes into a forecast?","Dated reservation activity and held inventory, with permissioned booking histories from comparable events. The forecast shows a range by event night and retains the as-of timestamp."],
   ["Who approves a room release?","The hotel approves and applies real inventory changes in its booking system. The public walkthrough records a simulated scenario choice."],
   ["What happens when the evidence is incomplete?","The case stays open with the missing source and an assigned reviewer. The example wedding case needs a signed addendum before a release scenario can be recommended."],
-  ["How much does it cost?","The current hypothesis is a $24,000 annual hotel group license with per-property expansion. Each scope is quoted during discovery. The one-property evaluation is priced separately."],
+  ["How much does it cost?","Polish customers receive a PLN quote based on scope and the number of properties. The one-property evaluation is priced separately."],
   ["What records are needed for the evaluation?","Date-stamped bookings and holds, signed terms and cutoffs, comparable histories when permissioned, and final bookings for scoring. Agree on the baseline and approval roles before providing records."],
   ["Do you connect to our property-management system?","The evaluation starts by confirming whether timestamped exports are available and usable. Live connections and integrations are evaluated with the property."],
   ["Can we try the preview without signing in?","Yes. Both fictional cases and sample exports are available from the public walkthrough. Existing pilot access and help are shown on the sign-in page."]

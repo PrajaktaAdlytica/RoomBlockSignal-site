@@ -1,3 +1,4 @@
+import { fundingBanner } from "./src/company.mjs";
 import { cp, mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join, dirname } from "node:path";
@@ -12,6 +13,7 @@ const dist=join(base,"dist");
 const specs=routes();
 specs.set("/",["RoomBlockSignal",home]);
 specs.set("/demo/pickup-forecast",["Pickup Forecast case workbench",workbench]);
+const release=process.env.ROOMBLOCK_RELEASE || "";
 const dataJSON=value=>JSON.stringify(value).replace(/</g,"\\u003c");
 
 function document(route,title,render) {
@@ -26,11 +28,12 @@ function document(route,title,render) {
   <link rel="icon" type="image/svg+xml" href="${l.asset("brand/favicon.svg")}"><link rel="apple-touch-icon" href="${l.asset("brand/apple-touch-icon.png")}">
   <link rel="stylesheet" href="${l.asset("tokens.css")}"><link rel="stylesheet" href="${l.asset("site.css")}">
   ${route==="/"?`<link rel="stylesheet" href="${l.asset("lobby.css")}">`:""}</head>
-  <body>${header(l,route==="/")}<main id="main" tabindex="-1">${render(l)}</main>${footer(l)}
+  <body>${header(l,route==="/")}<main id="main" tabindex="-1">${route==="/"?render(l):fundingBanner(l)+render(l)}</main>${footer(l)}
   <script>window.roomblockSite=${dataJSON({route,workflow:workflowData})};${casePage?"window.roomblockWorkbench="+dataJSON(workbenchFixture)+";":""}</script>
   ${scripts.map(name=>`<script defer src="${l.asset(name)}"></script>`).join("\n")}</body></html>`;
 }
 await mkdir(dist,{recursive:true});
+if(release) await writeFile(join(dist,"release.json"),JSON.stringify({sourceCommit:release})+"\n");
 await cp(join(base,"assets"),join(dist,"assets"),{recursive:true});
 for(const [route,[title,render]] of specs){
   const path=route==="/404"?join(dist,"404.html"):join(dist,route,"index.html");

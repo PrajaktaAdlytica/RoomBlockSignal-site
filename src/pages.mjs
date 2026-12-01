@@ -1,3 +1,4 @@
+import { companyContact, companyDetails, funding } from "./company.mjs";
 import {products,productPath,solutions,faq,pitch,marketSource} from "./content.mjs";
 import {icon,eyebrow,demo,pilot,explore,a,action,heading,faqList,metrics,points,artifact,productCard,pilotPanel,scorecardBlock,ctaScene} from "./ui.mjs";
 import {workflow,corridor} from "./home.mjs";
@@ -108,11 +109,11 @@ function sources(l){
   ]));
 }
 function company(l){
-  return quick(l,{label:"About RoomBlockSignal",title:"For the people who decide what stays reserved.",copy:"RoomBlockSignal is a research-stage hospitality software concept for regional chains and meetings-focused property groups.",tone:"clay",visual:`<div class="company-portrait"><img src="${l.asset("images/reception.webp")}" width="1672" height="941" alt="Walnut reception desk in the fictional Bellmere Conference Hotel"></div>`,primary:a(l,"/contact","Contact the team","btn btn-primary"),detailTitle:"What we’re building"},[
+  return quick(l,{label:"About RoomBlockSignal",title:"For the people who decide what stays reserved.",copy:`RoomBlockSignal is a research-stage hospitality software concept for regional chains and meetings-focused property groups. Based in ${companyDetails.country}.`,tone:"clay",visual:`<div class="company-portrait"><img src="${l.asset("images/reception.webp")}" width="1672" height="941" alt="Walnut reception desk in the fictional Bellmere Conference Hotel"></div>`,primary:a(l,"/contact","Contact the team","btn btn-primary"),detailTitle:"What we’re building"},[
     ["Our vision","Help hotel sales teams decide how many rooms to retain and when to release unsold inventory. Put the signed event contract, actual reservations and nightly forecast in one review."],
     ["Our mission","Give group sales coordinators and revenue managers evidence they can inspect before recommending a change. Learn patterns from comparable events and current activity and present a range by night."],
     ["How we’ll evaluate it","Start with Pickup Forecast and one property. We’re exploring introductions through hotel revenue consultants and property-system partners. Permissioned histories may later support event-type benchmarks."]
-  ]);
+  ]) + section("Company address","RoomBlockSignal in Poland",companyContact());
 }
 function legal(l,privacy){
   const items=privacy?[
@@ -123,7 +124,7 @@ function legal(l,privacy){
   ]:[
     ["Concept preview","The site presents proposed products, fictional records and a sample method. Forecast values are illustrative."],
     ["Use of walkthrough","Compare and export simulated scenarios. The hotel retains authority to approve and apply any real release in its booking system."],
-    ["Evaluation scope","A real evaluation requires a separately agreed price, signed scope, authorized data access, a baseline and a named reviewer. The annual figure is a pricing hypothesis."]
+    ["Evaluation scope","A real evaluation requires a separately agreed price, signed scope, authorized data access, a baseline and a named reviewer. For Polish customers, quotes are issued in PLN."]
   ];
   return hero(l,{label:"Draft · concept preview",title:privacy?"Privacy notice.":"Terms of use.",copy:"This draft describes the behavior and scope of the RoomBlockSignal concept preview."})+section("RoomBlockSignal",privacy?"How this preview handles information":"Using this concept preview",rows(items));
 }
@@ -132,8 +133,28 @@ function commercial(l){
     +section("Simulated buyer account","Evaluation status",`<div class="record-preview">${demo()}${metrics([["Account","Bellmere Conference Hotel"],["Buyer","Nora Vale · Director of Group Sales"],["Data permission","Pending"],["Evaluation scope","One property · Pickup Forecast · proposed 60-event replay"],["Current baseline","PMS pickup report + group-sales spreadsheet + manual revenue review"],["Pilot quote","To agree"],["Next commercial action","Confirm data-owner authorization and baseline with the budget owner"]])}</div>`)
     +section("Separate case workbench","Inspect the records the review uses",links(l,[["/demo/pickup-forecast","Verdan Trade Convention","Two Friday scenarios and a signed clause.","forecast","blue"],["/demo/pickup-forecast?case=RBS-032","Mira Vale Wedding","The signed addendum is missing. The case stays open.","contract","plum"]]),"soft-section");
 }
+function news(l) {
+  return hero(l,{label:"Company news",title:"News from RoomBlockSignal.",copy:"Funding and company announcements.",tone:"ivory"})
+    + section("Latest announcement",`RoomBlockSignal announces ${funding.amount} from ${funding.investor}`,
+      `<p><time datetime="${funding.date}">${funding.dateLabel}</time></p>${a(l,funding.route,"Read the funding announcement")}`);
+}
+function fundingArticle(l) {
+  return hero(l,{label:"Funding announcement",title:`RoomBlockSignal announces ${funding.amount} from ${funding.investor}`,copy:`Dziekanów Polski, Poland · ${funding.dateLabel}`,tone:"sage"})
+    + `<article class="section"><div class="wrap funding-article">
+      <p>RoomBlockSignal, a Poland-based hospitality software company, announced ${funding.amount} in funding from ${a(l,funding.investorUrl,funding.investor,"inline-link")}. RoomBlockSignal is building software to help hotel group-sales and revenue teams decide how many rooms to keep reserved before a group block expires.</p>
+      <h2>Why the room-release decision matters</h2>
+      <p>Hotels reserve rooms for conferences, weddings, and tour groups before guests book. Releasing unbooked rooms early can make those rooms available to other guests. It can also leave the group short. RoomBlockSignal brings nightly forecasts, current reservations, and signed release terms into the same review.</p>
+      <h2>What hotel teams can evaluate</h2>
+      <p>The proposed suite includes Group Contract Intake, Pickup Forecast, Release Scenarios, and Block Reconciliation. Pickup Forecast is the first planned paid evaluation. The public walkthrough uses fictional records to show how a revenue manager compares two options, checks the evidence, and records a decision. The hotel retains control over any release in its booking system.</p>
+      ${a(l,"/demo/pickup-forecast","Explore the fictional Pickup Forecast case")}
+      <h2>About RoomBlockSignal</h2>
+      <p>RoomBlockSignal focuses on group room-block decisions for regional hotel chains and meetings-focused property groups.</p>
+      ${companyContact()}
+    </div></article>`;
+}
 export function routes(){
   const result=new Map([
+    ["/news",["News",news]],[funding.route,["RoomBlockSignal funding announcement",fundingArticle]],
     ["/why-change",["Why change",why]],["/products",["Products",suite]],["/platform",["Platform",platform]],["/solutions",["Solutions",solutionIndex]],
     ["/pricing",["Pricing",pricing]],["/results",["Evaluation & results",l=>results(l)]],
     ["/request-pilot",["Request a paid evaluation",l=>intake(l,"pilot")]],["/request-demo",["Request a guided demo",l=>intake(l,"demo")]],

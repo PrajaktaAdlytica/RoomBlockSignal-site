@@ -1,3 +1,4 @@
+import { companyContact } from "./company.mjs";
 import { products, productPath, solutions, demoLabel, scorecard } from "./content.mjs";
 
 const paths = {
@@ -64,11 +65,11 @@ export const brand=(l,tone="forest")=>`<a class="brand" href="${l.href("/")}" ar
 const resourceLinks = [
   ["/resources/annotated-room-release","Annotated decision","Read the Friday room-release example."],["/results","Evaluation & results","See the proposed 60-event scorecard."],["/resources/evaluation-method","Evaluation method","Understand the replay and decision gate."],["/resources/sources","Sources","Inspect market references and validation questions."],["/resources/faq","FAQ","Find answers about data, scope and review."]
 ];
-const companyLinks = [["/company","About","Why we’re building RoomBlockSignal."],["/trust","Trust","Evidence, permissions and approval roles."],["/integrations","Integrations","Data readiness and property records."],["/contact","Contact","Sales, partnerships and access support."]];
+const companyLinks = [["/news","News","Company and funding announcements."],["/company","About","Why we’re building RoomBlockSignal."],["/trust","Trust","Evidence, permissions and approval roles."],["/integrations","Integrations","Data readiness and property records."],["/contact","Contact","Sales, partnerships and access support."]];
 const navIcons = {
   "/platform":"layers", "/products":"grid", "/solutions":"compass", "/pricing":"tag",
   "/resources":"book", "/company":"building", "/sign-in":"enter", "/why-change":"forecast",
-  "/integrations":"layers", "/trust":"lock", "/contact":"mail", "/request-demo":"calendar",
+  "/integrations":"layers", "/trust":"lock", "/contact":"mail", "/news":"book", "/request-demo":"calendar",
   "/demo/pickup-forecast":"door", "/resources/annotated-room-release":"contract",
   "/resources/evaluation-method":"forecast", "/resources/sources":"book", "/resources/faq":"info",
   "/results":"ledger", "/legal/privacy":"lock", "/legal/terms":"contract",
@@ -114,12 +115,12 @@ export function footer(l) {
     ["Products","grid",...products.map(p=>[productPath(p),p.name])],
     ["Platform","layers",["/platform","Platform overview"],["/why-change","Why change"],["/solutions","Solutions"],["/integrations","Integrations"],["/pricing","Pricing"]],
     ["Resources","book",["/demo/pickup-forecast","Fictional walkthrough"],["/resources/annotated-room-release","Annotated decision"],["/results","Evaluation scorecard"],["/resources/faq","FAQ"],["/resources/sources","Sources"]],
-    ["Company","building",["/company","About"],["/trust","Trust"],["/contact","Contact"],["/request-demo","Request a guided demo"],["/sign-in","Sign in"]]
+    ["Company","building",["/company","About"],["/news","News"],["/trust","Trust"],["/contact","Contact"],["/request-demo","Request a guided demo"],["/sign-in","Sign in"]]
   ];
   const footerLink = ([route,label]) => `<a href="${l.href(route)}">${navIcon(route,15)}<span>${label}</span></a>`;
   return `<footer class="site-footer"><div class="wrap">
     <div class="footer-main">
-      <div class="footer-brand">${brand(l,"ivory")}<p>Group room-block intelligence for hotel sales and revenue teams.</p></div>
+      <div class="footer-brand">${brand(l,"ivory")}<p>Group room-block intelligence for hotel sales and revenue teams.</p>${companyContact()}</div>
       ${groups.map(([title,kind,...links])=>`<div class="footer-group"><h2>${icon(kind,16)}${title}</h2>${links.map(footerLink).join("")}</div>`).join("")}
     </div>
     <div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} RoomBlockSignal · Concept preview</span>
@@ -171,7 +172,7 @@ export function productCard(l,p,id=p.slug) {
   return `<article class="offer tone-${p.tone}"><a href="${l.href(productPath(p))}" class="offer-link"><div class="offer-top"><span class="offer-icon">${icon(p.kind,21)}</span>${p.pilot ? '<span class="small-tag">First paid evaluation</span>' : ""}<span class="offer-arrow">${icon("arrow",19)}</span></div>${artifact(p.kind,id)}<div class="offer-copy"><h3>${p.name}</h3><p>${p.teaser}</p><span class="offer-scope">Scope · ${p.scope}</span></div></a></article>`;
 }
 export function pilotPanel(l,{annual=false}={}) {
-  return `<div class="pilot-panel"><article class="pilot-ticket" data-reveal="left">${eyebrow("First paid evaluation")}<h3>Pickup Forecast</h3><p>Replay past group decisions alongside the property’s current process with a budget owner, a data owner and a named reviewer.</p><dl><div><dt>Starting scope</dt><dd>One property</dd></div><div><dt>Replay</dt><dd>60 completed events</dd></div><div><dt>Evaluation fee</dt><dd>Quoted after discovery</dd></div></dl>${pilot(l,"btn-ivory")}</article><article class="license-ticket" data-reveal="right">${eyebrow("Proposed annual license")}<div class="price">$24,000 <span>/ year</span></div><h3>Hotel group license</h3><p>Pricing hypothesis with per-property expansion. Each scope is quoted separately after discovery.</p>${annual ? a(l,"/request-pilot","Discuss license scope") : a(l,"/pricing","View pricing and scope")}</article></div>`;
+  return `<div class="pilot-panel"><article class="pilot-ticket" data-reveal="left">${eyebrow("First paid evaluation")}<h3>Pickup Forecast</h3><p>Replay past group decisions alongside the property’s current process with a budget owner, a data owner and a named reviewer.</p><dl><div><dt>Starting scope</dt><dd>One property</dd></div><div><dt>Replay</dt><dd>60 completed events</dd></div><div><dt>Evaluation fee</dt><dd>Quoted after discovery</dd></div></dl>${pilot(l,"btn-ivory")}</article><article class="license-ticket" data-reveal="right">${eyebrow("Proposed annual license")}<div class="price">Custom quote</div><h3>Hotel group license</h3><p>Each hotel group license is quoted in PLN for Polish customers, based on scope and the number of properties.</p>${annual ? a(l,"/request-pilot","Discuss license scope") : a(l,"/pricing","View pricing and scope")}</article></div>`;
 }
 export function scorecardBlock() {
   return `<div class="scorecard"><div class="score-head">${icon("ledger",22)}<div><strong>Evaluation scorecard</strong><span>Proposed · no measured results yet</span></div><b>60 events</b></div>${scorecard.map(([label,description])=>`<div class="score-row"><strong>${label}</strong><span>${description}</span></div>`).join("")}</div>`;
