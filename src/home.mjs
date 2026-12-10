@@ -1,3 +1,4 @@
+import { teamHome } from "./team.mjs";
 import { lobby } from "./lobby.mjs";
 import { products, faq } from "./content.mjs";
 import {icon, eyebrow, demo, pilot, explore, action, a, heading, faqList, metrics, bookingChart, plan, productCard, pilotPanel, scorecardBlock, ctaScene} from "./ui.mjs";
@@ -83,5 +84,6 @@ export function home(l) {
 
   <section class="section pricing-home"><div class="wrap">${heading("Pilot & pricing","Start with Pickup Forecast.","A scoped paid evaluation begins with one property and a decision the hotel can replay.")}${pilotPanel(l)}</div></section>
   <section class="section faq-section"><div class="wrap split faq-split">${heading("Frequently asked questions","A few details <em>before we meet.</em>","See the full FAQs for information about data access, integrations and review.")}<div data-reveal="up">${faqList(faq.slice(0,5))}${a(l,"/resources/faq","Read all FAQs")}</div></div></section>
+  ${teamHome(l)}
   ${ctaScene(l)}`;
 }

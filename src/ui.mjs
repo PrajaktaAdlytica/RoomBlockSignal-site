@@ -65,7 +65,7 @@ export const brand=(l,tone="forest")=>`<a class="brand" href="${l.href("/")}" ar
 const resourceLinks = [
   ["/resources/annotated-room-release","Annotated decision","Read the Friday room-release example."],["/results","Evaluation & results","See the proposed 60-event scorecard."],["/resources/evaluation-method","Evaluation method","Understand the replay and decision gate."],["/resources/sources","Sources","Inspect market references and validation questions."],["/resources/faq","FAQ","Find answers about data, scope and review."]
 ];
-const companyLinks = [["/news","News","Company and funding announcements."],["/company","About","Why we’re building RoomBlockSignal."],["/trust","Trust","Evidence, permissions and approval roles."],["/integrations","Integrations","Data readiness and property records."],["/contact","Contact","Sales, partnerships and access support."]];
+const companyLinks = [["/news","News","Company and funding announcements."],["/company","About","Why we’re building RoomBlockSignal."],["/team","Team","Meet the team behind the concept."],["/trust","Trust","Evidence, permissions and approval roles."],["/integrations","Integrations","Data readiness and property records."],["/contact","Contact","Sales, partnerships and access support."]];
 const navIcons = {
   "/platform":"layers", "/products":"grid", "/solutions":"compass", "/pricing":"tag",
   "/resources":"book", "/company":"building", "/sign-in":"enter", "/why-change":"forecast",
@@ -115,7 +115,7 @@ export function footer(l) {
     ["Products","grid",...products.map(p=>[productPath(p),p.name])],
     ["Platform","layers",["/platform","Platform overview"],["/why-change","Why change"],["/solutions","Solutions"],["/integrations","Integrations"],["/pricing","Pricing"]],
     ["Resources","book",["/demo/pickup-forecast","Fictional walkthrough"],["/resources/annotated-room-release","Annotated decision"],["/results","Evaluation scorecard"],["/resources/faq","FAQ"],["/resources/sources","Sources"]],
-    ["Company","building",["/company","About"],["/news","News"],["/trust","Trust"],["/contact","Contact"],["/request-demo","Request a guided demo"],["/sign-in","Sign in"]]
+    ["Company","building",["/company","About"],["/team","Team"],["/news","News"],["/trust","Trust"],["/contact","Contact"],["/request-demo","Request a guided demo"],["/sign-in","Sign in"]]
   ];
   const footerLink = ([route,label]) => `<a href="${l.href(route)}">${navIcon(route,15)}<span>${label}</span></a>`;
   return `<footer class="site-footer"><div class="wrap">

@@ -5,6 +5,7 @@ import { join, dirname } from "node:path";
 import { cases, pitch } from "./src/content.mjs";
 import { e, makeLinks, header, footer } from "./src/ui.mjs";
 import { home, workflowData } from "./src/home.mjs";
+import { teamPage } from "./src/team.mjs";
 import { routes } from "./src/pages.mjs";
 import { workbench, workbenchFixture, reviewExample } from "./src/workbench.mjs";
 
@@ -12,6 +13,7 @@ const base=dirname(fileURLToPath(import.meta.url));
 const dist=join(base,"dist");
 const specs=routes();
 specs.set("/",["RoomBlockSignal",home]);
+specs.set("/team",["Team",teamPage]);
 specs.set("/demo/pickup-forecast",["Pickup Forecast case workbench",workbench]);
 const release=process.env.ROOMBLOCK_RELEASE || "";
 const dataJSON=value=>JSON.stringify(value).replace(/</g,"\\u003c");
@@ -27,7 +29,8 @@ function document(route,title,render) {
   <meta property="og:title" content="${e(titleTag)}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:image" content="${l.asset("images/arrival.webp")}">
   <link rel="icon" type="image/svg+xml" href="${l.asset("brand/favicon.svg")}"><link rel="apple-touch-icon" href="${l.asset("brand/apple-touch-icon.png")}">
   <link rel="stylesheet" href="${l.asset("tokens.css")}"><link rel="stylesheet" href="${l.asset("site.css")}">
-  ${route==="/"?`<link rel="stylesheet" href="${l.asset("lobby.css")}">`:""}</head>
+  ${route==="/"?`<link rel="stylesheet" href="${l.asset("lobby.css")}">`:""}
+  ${route==="/"||route==="/team"?`<link rel="stylesheet" href="${l.asset("team.css")}">`:""}</head>
   <body>${header(l,route==="/")}<main id="main" tabindex="-1">${route==="/"?render(l):fundingBanner(l)+render(l)}</main>${footer(l)}
   <script>window.roomblockSite=${dataJSON({route,workflow:workflowData})};${casePage?"window.roomblockWorkbench="+dataJSON(workbenchFixture)+";":""}</script>
   ${scripts.map(name=>`<script defer src="${l.asset(name)}"></script>`).join("\n")}</body></html>`;
