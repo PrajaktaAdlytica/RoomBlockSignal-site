@@ -27,7 +27,7 @@ const people = [
   }
 ];
 
-const notice = "Fictional team profiles and AI-generated portraits for this concept.";
+const notice = "Team profiles and portraits are illustrative.";
 
 const photo = (l, person) => `<span class="portfolio-team-photo"><img src="${l.asset("team-portraits/" + person.id + ".webp")}" alt="" width="384" height="480" loading="lazy" decoding="async"></span>`;
 
@@ -35,16 +35,17 @@ export function teamHome(l) {
   const list = people.map(person => `
     <li><a class="portfolio-team-card" href="${l.href("/team#" + person.id)}">
       ${photo(l, person)}
-      <span><strong>${e(person.name)}</strong><span class="portfolio-team-role">${e(person.role)}</span></span>
+      <span class="portfolio-team-identity"><strong>${e(person.name)}</strong><span class="portfolio-team-role">${e(person.role)}</span></span>
       <span class="portfolio-team-arrow" aria-hidden="true">↗</span>
     </a></li>`).join("");
   return `<section class="portfolio-team portfolio-team-home" id="meet-the-team" aria-labelledby="team-home-title">
     <div class="portfolio-team-inner">
       <header class="portfolio-team-head">
-        <div><h2 id="team-home-title">Meet the team</h2><p class="portfolio-team-note">${notice}</p></div>
+        <h2 id="team-home-title">Meet the team</h2>
         <a class="portfolio-team-link" href="${l.href("/team")}">View the Team page <span class="portfolio-team-arrow" aria-hidden="true">↗</span></a>
       </header>
       <ul class="portfolio-team-list" role="list">${list}</ul>
+      <p class="portfolio-team-note">${notice}</p>
     </div>
   </section>`;
 }
@@ -65,9 +66,9 @@ export function teamPage(l) {
         <p class="portfolio-team-country">Poland</p>
         <h1 id="team-page-title">The RoomBlockSignal team</h1>
         <p>Hospitality operations, forecasting, and the work of getting rooms back on sale.</p>
-        <p class="portfolio-team-note">${notice}</p>
       </header>
       <div>${profiles}</div>
+      <p class="portfolio-team-note">${notice}</p>
     </div>
   </section>`;
 }

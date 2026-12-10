@@ -30,7 +30,7 @@ function document(route,title,render) {
   <link rel="icon" type="image/svg+xml" href="${l.asset("brand/favicon.svg")}"><link rel="apple-touch-icon" href="${l.asset("brand/apple-touch-icon.png")}">
   <link rel="stylesheet" href="${l.asset("tokens.css")}"><link rel="stylesheet" href="${l.asset("site.css")}">
   ${route==="/"?`<link rel="stylesheet" href="${l.asset("lobby.css")}">`:""}
-  ${route==="/"||route==="/team"?`<link rel="stylesheet" href="${l.asset("team.css")}">`:""}</head>
+  ${route==="/"||route==="/team"?`<link rel="stylesheet" href="${l.asset("team-layout.css")}">`:""}</head>
   <body>${header(l,route==="/")}<main id="main" tabindex="-1">${route==="/"?render(l):fundingBanner(l)+render(l)}</main>${footer(l)}
   <script>window.roomblockSite=${dataJSON({route,workflow:workflowData})};${casePage?"window.roomblockWorkbench="+dataJSON(workbenchFixture)+";":""}</script>
   ${scripts.map(name=>`<script defer src="${l.asset(name)}"></script>`).join("\n")}</body></html>`;
